@@ -1,0 +1,771 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    background-color: #f7ede2; /* Fallback color */
+}
+
+/* Background Video & Image */
+.bg-video, .bg-image {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    z-index: -1;
+    transition: opacity 0.5s ease;
+    transform: scale(1.15); /* Scaled up to hide edges during pan/rotation */
+}
+
+.bg-image {
+    opacity: 0; /* Hidden initially */
+}
+
+.bg-image.visible {
+    opacity: 1;
+}
+
+.bg-video.hidden {
+    opacity: 0;
+}
+
+/* Layout Wrapper */
+.content-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    z-index: 1;
+}
+
+/* Header & Logo */
+header {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    z-index: 100;
+}
+
+.logo {
+    max-width: 320px;
+    height: auto;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+}
+
+/* Hero Section */
+.hero {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 20px;
+}
+
+/* Main Heading (CRAZY SMOOTH) */
+.main-heading {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 10vw, 9rem);
+    color: #4a2f24;
+    line-height: 0.9;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-shadow: 0px 4px 15px rgba(255, 255, 255, 0.5); /* Subtle glow to stand out from video */
+}
+
+/* Tilted Banner (MILKSHAKE ENERGY) */
+.banner-wrapper {
+    background-color: #a67c52; /* Brown background */
+    border: 6px solid #fdfbf7;
+    padding: 5px 30px;
+    transform: rotate(-2deg);
+    margin-top: -15px; /* Pull it up to overlap slightly */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    display: inline-block;
+}
+
+.sub-heading-banner {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    color: #fdfbf7;
+    line-height: 1;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* Paragraph Description */
+.description {
+    max-width: 600px;
+    margin-top: 40px;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #4a2f24;
+    font-weight: 500;
+    text-shadow: 0px 2px 10px rgba(255, 255, 255, 0.6);
+}
+
+/* Call to Action Button */
+.cta-button {
+    margin-top: 40px;
+    background-color: #dfa663; /* Orange/Brown pill */
+    color: #3c2817;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+    padding: 12px 40px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 15px rgba(223, 166, 99, 0.4);
+}
+
+.cta-button:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 10px 20px rgba(223, 166, 99, 0.6);
+    background-color: #eab474;
+}
+
+/* Fuel Up Section */
+.fuel-up-section {
+    background-color: #6a3a2e; /* Dark earthy brown */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 100px 20px;
+    position: relative;
+    z-index: 2; /* Sits above the background video */
+}
+
+.fuel-heading {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 8vw, 7.5rem);
+    line-height: 0.95;
+    letter-spacing: 1px;
+}
+
+.fuel-heading .bright {
+    color: #fdfbf7; /* Cream color */
+    display: inline-block;
+}
+
+.fuel-heading .faded {
+    color: rgba(140, 82, 64, 0.6); /* Faded darker color */
+    display: inline-block;
+}
+
+.bg-yellow {
+    background-color: #dfa663;
+    border-color: #dfa663;
+    margin: 10px 0;
+    padding: 5px 30px;
+    display: inline-block;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.dark-text {
+    color: #4a2f24;
+}
+
+.fuel-description {
+    max-width: 600px;
+    margin-top: 40px;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #fdfbf7;
+    font-weight: 500;
+}
+
+/* Flavors Section (Horizontal Scroll) */
+.flavors-section {
+    background-color: #f7e3d2; /* Beige background from image */
+    height: 100vh; /* Full viewport height for pinning */
+    overflow: hidden; /* Hide horizontal overflow */
+    position: relative;
+    z-index: 3;
+}
+
+.flavors-wrapper {
+    display: flex;
+    align-items: center;
+    height: 100vh;
+    width: max-content; /* Expands to fit all children horizontally */
+    padding-left: 10vw; /* Space before the text */
+}
+
+.flavors-text {
+    flex-shrink: 0;
+    width: 600px; 
+    margin-right: 100px;
+}
+
+.flavors-heading {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 8vw, 8rem);
+    line-height: 0.9;
+    letter-spacing: 1px;
+}
+
+.flavors-heading .dark-brown {
+    color: #4a2f24;
+}
+
+.flavors-heading .bg-brown {
+    background-color: #a67c52;
+    border-color: #a67c52;
+    transform: rotate(-3deg);
+    margin: 10px 0;
+    padding: 5px 30px;
+    display: inline-block;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.flavors-heading .light-cream {
+    color: #fdfbf7;
+}
+
+.flavors-track {
+    display: flex;
+    gap: 80px;
+    padding-right: 200px; /* Space after the last card to scroll completely past */
+}
+
+.flavor-card {
+    height: 75vh; /* Constrain by height so it always fits on screen */
+    border-radius: 20px;
+    flex-shrink: 0;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    /* Alternating tilts like in the image */
+    transform: rotate(-4deg);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+}
+
+.flavor-card:nth-child(even) {
+    transform: rotate(4deg);
+}
+
+.flavor-card:hover {
+    transform: rotate(0deg) scale(1.05);
+    box-shadow: 0 30px 50px rgba(0,0,0,0.3);
+}
+
+.flavor-card img {
+    height: 100%;
+    width: auto; /* Maintains the original image aspect ratio */
+    border-radius: 20px;
+    object-fit: contain; /* Prevents any unwanted cropping */
+}
+
+/* Body Good Section */
+.body-good-section {
+    background-color: #eadcd0; /* Light beige fallback */
+    min-height: 100vh;
+    position: relative;
+    z-index: 4;
+    padding-top: 150px; 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+}
+
+.body-good-bg {
+    position: absolute;
+    top: 150px; /* Start below the liquid drip */
+    left: 0;
+    width: 100%;
+    height: calc(100% - 150px);
+    background-image: url('four.jpeg');
+    background-size: contain; /* Show the entire image without cropping */
+    background-position: center bottom; /* Anchor to the bottom so the table aligns */
+    background-repeat: no-repeat;
+    z-index: 1; /* Lowest layer in this section */
+}
+
+.liquid-drip {
+    position: absolute;
+    top: -5px; 
+    left: 0;
+    width: 100vw;
+    z-index: 5;
+    object-fit: cover;
+}
+
+.body-good-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 90%;
+    max-width: 1400px;
+    margin-top: 50px;
+    position: relative;
+    z-index: 10; /* Sits over the background */
+}
+
+.body-good-left {
+    flex: 1;
+    position: relative;
+    z-index: 10; /* Ensures the text and banner sit on top of the image */
+}
+
+.body-heading {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 8vw, 7.5rem);
+    line-height: 0.9;
+    letter-spacing: 1px;
+}
+
+.body-heading .dark-brown {
+    color: #4a2f24;
+}
+
+.bg-light-brown {
+    background-color: #a3734a;
+    border-color: #a3734a;
+    transform: rotate(-3deg);
+    padding: 5px 30px;
+    display: inline-block;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.body-good-right {
+    flex: 1;
+    text-align: right;
+    position: relative;
+    z-index: 10;
+}
+
+.nutrients-desc {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #4a2f24;
+    font-weight: 500;
+}
+
+/* Nutrition Bar */
+.nutrition-bar {
+    background-color: #fdfaf6;
+    border-radius: 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 60px;
+    width: 80%;
+    max-width: 1200px;
+    margin-top: auto;
+    margin-bottom: 50px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    z-index: 3;
+}
+
+.nutrition-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #a3734a;
+}
+
+.nutrition-item .label {
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 2px;
+}
+
+.nutrition-item .sub {
+    font-size: 0.85rem;
+    opacity: 0.8;
+}
+
+.nutrition-item .value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    letter-spacing: 1px;
+    line-height: 1;
+    margin-top: 5px;
+    color: #925d30;
+}
+
+.nutrition-divider {
+    width: 1px;
+    height: 50px;
+    background-color: #e0d0bd;
+}
+
+/* Advantages Section */
+.advantages-section {
+    background-color: #222021; /* Dark charcoal/black */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 5;
+    padding: 100px 20px;
+    overflow: hidden;
+}
+
+.adv-top-text, .adv-bottom-text {
+    color: #fdfbf7;
+    text-align: center;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.6;
+    opacity: 0.9;
+}
+
+.adv-top-text {
+    margin-bottom: 50px;
+}
+
+.adv-bottom-text {
+    margin-top: 50px;
+}
+
+.adv-banners-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: -5px; /* Tight stacking */
+}
+
+.adv-banner {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 9vw, 9rem);
+    line-height: 0.85;
+    letter-spacing: 2px;
+    padding: 15px 40px;
+    display: inline-block;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+    white-space: nowrap;
+    position: relative;
+}
+
+.banner-1 {
+    background-color: #c99b71; /* Tan */
+    color: #fdfbf7;
+    transform: rotate(3deg);
+    margin-left: -50px;
+    z-index: 1;
+}
+
+.banner-2 {
+    background-color: #f6ecdc; /* Cream */
+    color: #222021;
+    transform: rotate(-2deg);
+    margin-left: 50px;
+    z-index: 2;
+}
+
+.banner-3 {
+    background-color: #8c4c34; /* Medium brown */
+    color: #fdfbf7;
+    transform: rotate(2deg);
+    margin-left: -20px;
+    z-index: 3;
+}
+
+.banner-4 {
+    background-color: #fed962; /* Yellow */
+    color: #222021;
+    transform: rotate(-3deg);
+    margin-left: 40px;
+    z-index: 4;
+}
+
+/* Video Reveal Section */
+.video-reveal-section {
+    background-color: #222021;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 6;
+}
+
+.video-reveal-wrapper {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* The initial circle window mask */
+    clip-path: circle(12vw at 50% 50%);
+    -webkit-clip-path: circle(12vw at 50% 50%);
+}
+
+.reveal-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+}
+
+.play-button-overlay {
+    position: absolute;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 250px;
+    height: 250px;
+    background: rgba(0, 0, 0, 0.2); /* Slight darkening over the video */
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.play-button-overlay:hover {
+    transform: scale(1.05);
+}
+
+.play-icon {
+    position: absolute;
+    z-index: 3;
+}
+
+.play-text-ring {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    animation: rotateText 15s linear infinite;
+}
+
+@keyframes rotateText {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Footer Section */
+.footer-section {
+    position: relative;
+    min-height: 100vh;
+    background-color: #222021; /* Fallback */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 80px 50px 30px 50px;
+    z-index: 7;
+    overflow: hidden;
+}
+
+.footer-video-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+}
+
+.footer-top, .footer-content, .footer-bottom {
+    position: relative;
+    z-index: 2;
+}
+
+.footer-top {
+    text-align: center;
+}
+
+.chug-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 11vw, 12rem);
+    color: #fdfaf5;
+    letter-spacing: 2px;
+    line-height: 1;
+}
+
+.social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.social-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: 1px solid rgba(253, 251, 247, 0.4);
+    color: #fdfaf5;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+}
+
+.social-icon:hover {
+    background-color: #fdfaf5;
+    color: #222021;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: auto;
+    margin-bottom: 60px;
+    padding-top: 200px; /* Space for the 3D can */
+}
+
+.footer-left {
+    display: flex;
+    gap: 60px;
+}
+
+.footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.footer-col a {
+    color: #fdfaf5;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: opacity 0.3s ease;
+}
+
+.footer-col a:hover {
+    opacity: 0.7;
+}
+
+.footer-right {
+    max-width: 450px;
+}
+
+.footer-right p {
+    color: #fdfaf5;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: 30px;
+}
+
+.newsletter-form {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid rgba(253, 251, 247, 0.6);
+    padding-bottom: 10px;
+}
+
+.email-input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #fdfaf5;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem;
+    flex-grow: 1;
+    letter-spacing: 1px;
+}
+
+.email-input::placeholder {
+    color: rgba(253, 251, 247, 0.5);
+}
+
+.submit-btn {
+    background: transparent;
+    border: none;
+    color: #fdfaf5;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.submit-btn:hover {
+    transform: translateX(5px);
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(253, 251, 247, 0.2);
+    padding-top: 20px;
+    color: rgba(253, 251, 247, 0.5);
+    font-size: 0.85rem;
+}
+
+.footer-legal {
+    display: flex;
+    gap: 20px;
+}
+
+.footer-legal a {
+    color: rgba(253, 251, 247, 0.5);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-legal a:hover {
+    color: #fdfaf5;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+    /* Section 3: Flavors */
+    .flavor-card { flex: 0 0 50vw; }
+    
+    /* Section 4: Body Good */
+    .body-good-content { flex-direction: column; text-align: center; gap: 35vh; margin-top: 20px; }
+    .bg-light-brown { transform: rotate(0); margin-top: 10px; }
+    .nutrition-bar { width: 95%; padding: 20px; flex-wrap: wrap; justify-content: center; gap: 20px; border-radius: 20px; }
+    .nutrition-divider { display: none; }
+    .body-good-bg { background-position: center center; }
+
+    /* Section 5: Advantages */
+    .adv-banner { margin-left: 0 !important; transform: rotate(0) !important; padding: 10px 20px; width: 95%; text-align: center; white-space: normal; line-height: 1; }
+
+    /* Section 7: Footer */
+    .footer-content { flex-direction: column; align-items: center; text-align: center; padding-top: 100px; gap: 50px; }
+    .footer-left { flex-direction: column; gap: 30px; }
+    .footer-bottom { flex-direction: column; gap: 20px; text-align: center; }
+    .newsletter-form { flex-direction: column; gap: 20px; border-bottom: none; }
+    .email-input { border-bottom: 1px solid rgba(253, 251, 247, 0.6); width: 100%; text-align: center; padding-bottom: 10px; }
+}
+
+@media (max-width: 768px) {
+    header { top: 15px; left: 15px; }
+    .logo { width: 160px; }
+    
+    .hero-content { width: 90%; text-align: center; }
+    .hero { margin-top: 50px; }
+    .banner-wrapper { border-width: 4px; padding: 5px 20px; }
+    
+    .fuel-up-section { padding: 60px 20px; }
+    .main-heading { line-height: 1; font-size: 3.5rem; }
+    .bg-yellow { transform: rotate(0deg); padding: 5px 15px; display: inline-block; }
+
+    .flavors-heading { font-size: 3.5rem; }
+    .flavor-card { flex: 0 0 80vw; height: 50vh; }
+    
+    .body-good-section { padding-top: 100px; }
+    .body-heading { font-size: 4rem; }
+    .body-good-bg { top: 120px; height: 40vh; background-size: contain; }
+
+    .video-reveal-wrapper { clip-path: circle(25vw at 50% 50%); -webkit-clip-path: circle(25vw at 50% 50%); }
+    .play-button-overlay { width: 150px; height: 150px; }
+    
+    .chug-text { font-size: 5rem; margin-top: 40px; }
+    .footer-section { padding: 50px 20px 20px 20px; }
+}
